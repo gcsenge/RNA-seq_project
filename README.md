@@ -30,7 +30,7 @@ This repository contains the scripts, analyses, and results generated during thi
 
 ## Data availability
 
-Raw sequencing data are available at: [GEO / [https://www.ncbi.nlm.nih.gov/Traces/index.html?view=study&acc=SRP270338](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153873)].
+Raw sequencing data are available at: [GEO (SRP270338)](https://www.ncbi.nlm.nih.gov/Traces/index.html?view=study&acc=SRP270338).
 
 ## Author
 
