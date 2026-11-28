@@ -7,12 +7,12 @@
 library("ShortRead")
 
 # Reading fastq file contains the forward reads
-fq_AD1 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_AD1.fastq.gz")
-fq_AD2 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_AD2.fastq.gz")
-fq_AD3 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_AD3.fastq.gz")
-fq_old1 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_old1.fastq.gz")
-fq_old2 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_old2.fastq.gz")
-fq_old3 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_old3.fastq.gz")
+fq_AD1 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_AD1.fastq")
+fq_AD2 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_AD2.fastq")
+fq_AD3 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_AD3.fastq")
+fq_old1 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_old1.fastq")
+fq_old2 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_old2.fastq")
+fq_old3 <- readFastq("/home/user/OMICS/RNAseq_presentation/0000_fastq/HS_RNAseq_old3.fastq")
 
 # Checking the the lengths and the quality scores of the first 10 reads
 head(quality(fq_AD1), 10)
@@ -51,22 +51,22 @@ dir.create("/home/user/OMICS/RNAseq_presentation/0020_trimming")
 
 # Writing out the trimmed fastq file
 writeFastq(fq_AD1_trimmed, 
-           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_AD1_trimmed.fastq.gz", 
+           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_AD1_trimmed.fastq", 
            compress = FALSE)
 writeFastq(fq_AD2_trimmed, 
-           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_AD2_trimmed.fastq.gz", 
+           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_AD2_trimmed.fastq", 
            compress = FALSE)
 writeFastq(fq_AD3_trimmed, 
-           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_AD3_trimmed.fastq.gz", 
+           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_AD3_trimmed.fastq", 
            compress = FALSE)
 writeFastq(fq_old1_trimmed, 
-           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_old1_trimmed.fastq.gz", 
+           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_old1_trimmed.fastq", 
            compress = FALSE)
 writeFastq(fq_old2_trimmed, 
-           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_old2_trimmed.fastq.gz", 
+           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_old2_trimmed.fastq", 
            compress = FALSE)
 writeFastq(fq_old3_trimmed, 
-           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_old3_trimmed.fastq.gz", 
+           "/home/user/OMICS/RNAseq_presentation/0020_trimming/HS_RNAseq_old3_trimmed.fastq", 
            compress = FALSE)
 
 
