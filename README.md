@@ -23,10 +23,8 @@ This repository contains the scripts, analyses, and results generated during thi
 
 ## Repository structure
 
-- `scripts/` – Analysis scripts
-- `data/metadata/` – Sample metadata
-- `results/` – Analysis outputs and figures
-- `notebooks/` – Exploratory analysis
+- `scripts/` 
+- `results/`
 
 ## Data availability
 
