@@ -1,4 +1,4 @@
-counts_df <- read.table("/home/lkax7m/OMICS/RNAseq_presentation/0040_counts/combined_counts.tsv", 
+counts_df <- read.table("/home/user/OMICS/RNAseq_presentation/0040_counts/combined_counts.tsv", 
                         header = TRUE, 
                         row.names = 1)
 View(counts_df)
@@ -17,7 +17,7 @@ head(cpm)
 colSums(cpm)
 
 # distribution of the log2 CPM normalized counts with boxplot
-png("/home/lkax7m/OMICS/RNAseq_presentation/cpm_norm_dist.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/cpm_norm_dist.png", width = 800, height = 600)
 
 boxplot(log2(cpm + 1),
         col = c(rep("darkred", 3),
@@ -39,7 +39,7 @@ dev.off()
 #GENE LENGTH FROM GTF
 #####################
 
-gene_lengths <- read.table("/home/lkax7m/OMICS/RNAseq_presentation/gene_lengths.tsv", header = FALSE, col.names = c("GeneID", "Length"))
+gene_lengths <- read.table("/home/user/OMICS/RNAseq_presentation/gene_lengths.tsv", header = FALSE, col.names = c("GeneID", "Length"))
 View(gene_lengths)
 #counts_df$Length <- gene_lengths$Length[match(rownames(counts_df), gene_lengths$GeneID)]
 head(gene_lengths)
@@ -78,7 +78,7 @@ View(rpkm_df)
 colSums(rpkm)
 
 #boxplot
-png("/home/lkax7m/OMICS/RNAseq_presentation/rpkm_norm_distr.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/rpkm_norm_distr.png", width = 800, height = 600)
 
 boxplot(x = log2(rpkm_df + 1),                   
         col = c(rep("darkred", 3),               
@@ -104,12 +104,12 @@ selectedGenes <- names(sort(V, decreasing = TRUE))[1:100]
 library(pheatmap)
 
 pheatmap(rpkm_df[selectedGenes, ],
-         scale = "row",          # soronként normalizál (gének közti eltérés láthatóbb)
-         show_rownames = FALSE, # génnevek elrejtése (helyhiány miatt)
-         cluster_cols = TRUE,   # minták automatikus fürtözése
+         scale = "row",
+         show_rownames = FALSE, 
+         cluster_cols = TRUE,
          clustering_distance_cols = "euclidean",
          main = "Top 100 variable genes (RPKM)")
-png("/home/lkax7m/OMICS/RNAseq_presentation/rpkm_heatmap_top100.png", width = 900, height = 900)
+png("/home/user/OMICS/RNAseq_presentation/rpkm_heatmap_top100.png", width = 900, height = 900)
 pheatmap(rpkm_df[selectedGenes, ],
          scale = "row",
          show_rownames = FALSE,
@@ -119,17 +119,13 @@ dev.off()
 
 
 
-# A minták sorrendje a rpkm_df oszlopai alapján
 sample_names <- colnames(rpkm_df)
 
-# Csoport hozzárendelés minta szerint
 condition <- ifelse(grepl("^AD", sample_names), "AD", "old")
 
-# Annotációs data frame (oszloponkénti metaadat)
 annotation_col <- data.frame(Group = condition)
 rownames(annotation_col) <- sample_names
 
-# Csoport színek (AD = szürke, old = piros)
 annotation_colors <- list(Group = c("AD" = "darkred", "old" = "grey"))
 
 pheatmap(rpkm_df[selectedGenes, ],
@@ -140,7 +136,7 @@ pheatmap(rpkm_df[selectedGenes, ],
          annotation_colors = annotation_colors,
          main = "Top 100 variable genes with sample annotation")
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/rpkm_heatmap_annotated.png", width = 900, height = 900)
+png("/home/user/OMICS/RNAseq_presentation/rpkm_heatmap_annotated.png", width = 900, height = 900)
 pheatmap(rpkm_df[selectedGenes, ],
          scale = "row",
          show_rownames = FALSE,
@@ -178,7 +174,7 @@ M <- log2(M + 1)
 
 pcaResults <- prcomp(M)
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/pca_plot_rpkm.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/pca_plot_rpkm.png", width = 800, height = 600)
 
 autoplot(pcaResults, 
          data = colData, 
@@ -223,7 +219,7 @@ dds <- DESeq(dds)
 
 rld <- rlog(dds)
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/rlog_pca_plot.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/rlog_pca_plot.png", width = 800, height = 600)
 
 plotPCA(rld,
         ntop = 500,
@@ -239,7 +235,7 @@ dev.off()
 
 library(EDASeq)
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/RLE_plots.png", width = 1200, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/RLE_plots.png", width = 1200, height = 600)
 
 par(mfrow = c(1, 2))
 
@@ -286,7 +282,7 @@ summary(DEresults)
 # MA plot
 #########
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/MA_plot.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/MA_plot.png", width = 800, height = 600)
 
 plotMA(object = dds, ylim = c(-5, 5))
 
@@ -297,7 +293,7 @@ dev.off()
 # Volcano plot
 ##############
 library(EnhancedVolcano)
-png("/home/lkax7m/OMICS/RNAseq_presentation/volcano_plot.png", width = 1000, height = 900)
+png("/home/user/OMICS/RNAseq_presentation/volcano_plot.png", width = 1000, height = 900)
 
 EnhancedVolcano(DEresults,
                 lab = rownames(DEresults),
@@ -316,12 +312,12 @@ dev.off()
 ###############################
 
 write.table(DEresults, 
-            file = "/home/lkax7m/OMICS/RNAseq_presentation/DESeq2_all_results.tsv", 
+            file = "/home/user/OMICS/RNAseq_presentation/DESeq2_all_results.tsv", 
             sep = "\t", 
             quote = FALSE)
 
 write.table(subset(DEresults, padj < 0.05 & abs(log2FoldChange) > 1),
-            file = "/home/lkax7m/OMICS/RNAseq_presentation/DESeq2_significant.tsv",
+            file = "/home/user/OMICS/RNAseq_presentation/DESeq2_significant.tsv",
             sep = "\t",
             quote = FALSE)
 
@@ -331,10 +327,10 @@ write.table(subset(DEresults, padj < 0.05 & abs(log2FoldChange) > 1),
 # Functional enrichment analysis
 ################################
 
-write.csv(DEresults, "/home/lkax7m/OMICS/RNAseq_presentation/DEresults.csv")
+write.csv(DEresults, "/home/user/OMICS/RNAseq_presentation/DEresults.csv")
 
 # read in the differential expression results
-DEresults <- read.csv("/home/lkax7m/OMICS/RNAseq_presentation/DEresults.csv", 
+DEresults <- read.csv("/home/user/OMICS/RNAseq_presentation/DEresults.csv", 
                       row.names = 1)
 
 # remove genes with NA values 
@@ -357,7 +353,7 @@ target_set <- rownames(DE)
 
 library(mulea)
 
-go_ontology <- read_gmt("/home/lkax7m/OMICS/RNAseq_presentation/GO_BP_Homo_sapiens_GeneSymbol.gmt")
+go_ontology <- read_gmt("/home/user/OMICS/RNAseq_presentation/GO_BP_Homo_sapiens_GeneSymbol.gmt")
 # for technical reasons, change the content of column ontology_id and ontology_name
 colnames(go_ontology)[1:2] <- c("ontology_name", "ontology_id")
 go_ontology <- go_ontology[,c(2,1,3)]
@@ -392,7 +388,7 @@ ora_reshaped_results <- reshape_results(model = ora_model,
                                         #     indication of significance
                                         p_value_type_colname = "eFDR")
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/ORA_lollipop_plot.png", width = 1000, height = 800)
+png("/home/user/OMICS/RNAseq_presentation/ORA_lollipop_plot.png", width = 1000, height = 800)
 plot_lollipop(reshaped_results = ora_reshaped_results,
               # Upper threshold for the value indicating the significance
               p_value_max_threshold = 0.05,
