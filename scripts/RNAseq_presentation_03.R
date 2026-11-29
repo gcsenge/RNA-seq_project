@@ -3,7 +3,7 @@ library(tidyverse)
 #COMBINED COUNTS
 ################
 
-files <- list.files("/home/lkax7m/OMICS/RNAseq_presentation/0040_counts", pattern = "_counts.tsv$", full.names = TRUE)
+files <- list.files("/home/user/OMICS/RNAseq_presentation/0040_counts", pattern = "_counts.tsv$", full.names = TRUE)
 
 counts_list <- lapply(files, function(file) {
   lines <- readLines(file)
@@ -23,7 +23,7 @@ counts_df <- reduce(counts_list, full_join, by = "GeneID")
 rownames(counts_df) <- counts_df$GeneID
 counts_df$GeneID <- NULL
 
-write.table(counts_df, file = "/home/lkax7m/OMICS/RNAseq_presentation/0040_counts/combined_counts.tsv", sep = "\t", quote = FALSE, col.names = NA)
+write.table(counts_df, file = "/home/user/OMICS/RNAseq_presentation/0040_counts/combined_counts.tsv", sep = "\t", quote = FALSE, col.names = NA)
 
 head(counts_df)
 View(counts_df)
@@ -36,7 +36,7 @@ colSums(counts_df)
 ########################
 
 # open a file to save the plot
-png("/home/lkax7m/OMICS/RNAseq_presentation/boxplot_output.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/boxplot_output.png", width = 800, height = 600)
 
 boxplot(log2(counts_df + 1),
         col = c(rep("darkred", 3),
@@ -64,7 +64,7 @@ head(cpm)
 colSums(cpm)
 
 # distribution of the log2 CPM normalized counts with boxplot
-png("/home/lkax7m/OMICS/RNAseq_presentation/cpm_norm_dist.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/cpm_norm_dist.png", width = 800, height = 600)
 
 boxplot(log2(cpm + 1),
         col = c(rep("darkred", 3),
@@ -81,7 +81,7 @@ dev.off()
 #GENE LENGTH FROM GTF
 #####################
 
-gene_lengths <- read.table("/home/lkax7m/OMICS/RNAseq_presentation/gene_lengths.tsv", header = FALSE, col.names = c("GeneID", "Length"))
+gene_lengths <- read.table("/home/user/OMICS/RNAseq_presentation/gene_lengths.tsv", header = FALSE, col.names = c("GeneID", "Length"))
 View(gene_lengths)
 #counts_df$Length <- gene_lengths$Length[match(rownames(counts_df), gene_lengths$GeneID)]
 head(gene_lengths)
@@ -119,7 +119,7 @@ head(rpkm_df)
 colSums(rpkm)
 
 #boxplot
-png("/home/lkax7m/OMICS/RNAseq_presentation/rpkm_norm_distr.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/rpkm_norm_distr.png", width = 800, height = 600)
 
 boxplot(x = log2(rpkm_df + 1),                   
         col = c(rep("darkred", 3),               
@@ -140,12 +140,12 @@ selectedGenes <- names(sort(V, decreasing = TRUE))[1:100]
 library(pheatmap)
 
 pheatmap(rpkm_df[selectedGenes, ],
-         scale = "row",          # soronként normalizál (gének közti eltérés láthatóbb)
-         show_rownames = FALSE, # génnevek elrejtése (helyhiány miatt)
-         cluster_cols = TRUE,   # minták automatikus fürtözése
+         scale = "row",
+         show_rownames = FALSE,
+         cluster_cols = TRUE,
          clustering_distance_cols = "euclidean",
          main = "Top 100 variable genes (RPKM)")
-png("/home/lkax7m/OMICS/RNAseq_presentation/rpkm_heatmap_top100.png", width = 900, height = 900)
+png("/home/user/OMICS/RNAseq_presentation/rpkm_heatmap_top100.png", width = 900, height = 900)
 pheatmap(rpkm_df[selectedGenes, ],
          scale = "row",
          show_rownames = FALSE,
@@ -155,17 +155,13 @@ dev.off()
 
 
 
-# A minták sorrendje a rpkm_df oszlopai alapján
 sample_names <- colnames(rpkm_df)
 
-# Csoport hozzárendelés minta szerint
 condition <- ifelse(grepl("^AD", sample_names), "AD", "old")
 
-# Annotációs data frame (oszloponkénti metaadat)
 annotation_col <- data.frame(Group = condition)
 rownames(annotation_col) <- sample_names
 
-# Csoport színek (AD = szürke, old = piros)
 annotation_colors <- list(Group = c("AD" = "darkred", "old" = "grey"))
 
 pheatmap(rpkm_df[selectedGenes, ],
@@ -176,7 +172,7 @@ pheatmap(rpkm_df[selectedGenes, ],
          annotation_colors = annotation_colors,
          main = "Top 100 variable genes with sample annotation")
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/rpkm_heatmap_annotated.png", width = 900, height = 900)
+png("/home/user/OMICS/RNAseq_presentation/rpkm_heatmap_annotated.png", width = 900, height = 900)
 pheatmap(rpkm_df[selectedGenes, ],
          scale = "row",
          show_rownames = FALSE,
@@ -214,7 +210,7 @@ M <- log2(M + 1)
 
 pcaResults <- prcomp(M)
 
-png("/home/lkax7m/OMICS/RNAseq_presentation/pca_plot_rpkm.png", width = 800, height = 600)
+png("/home/user/OMICS/RNAseq_presentation/pca_plot_rpkm.png", width = 800, height = 600)
 
 autoplot(pcaResults, 
          data = colData, 
